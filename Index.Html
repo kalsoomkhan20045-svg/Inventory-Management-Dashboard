@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MallStock - Inventory Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{font-family:Inter,sans-serif}
+body{background:#F8FAFC}
+.card{background:white;border:1px solid #E2E8F0;border-radius:12px}
+.nav-active{background:#1E40AF;color:white}
+.nav-item:hover{background:#EFF6FF;color:#1E40AF}
+tbody tr:hover{background:#F8FAFC}
+.low-row{border-left:3px solid #F59E0B}
+.modal{display:none}
+.modal.show{display:flex}
+</style>
+</head>
+
+<body class="text-slate-800">
+
+<div class="min-h-screen flex">
+
+<!-- SIDEBAR -->
+<aside class="hidden lg:flex w-64 bg-white border-r p-5 flex-col">
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-blue-700 text-white p-3 rounded-xl">
+<i data-lucide="boxes"></i>
+</div>
+<div>
+<h1 class="font-bold text-lg">MallStock</h1>
+<p class="text-xs text-slate-400">Inventory Manager</p>
+</div>
+</div>
+
+<p class="text-xs text-slate-400 font-bold mb-3">WORKSPACE</p>
+
+<nav class="space-y-2 text-sm">
+<a href="#" class="nav-active flex gap-3 p-3 rounded-lg"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+<a href="#inventory" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="package"></i>Products</a>
+<a href="#inventory" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="layers"></i>Stock Levels</a>
+<a href="#activity" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="truck"></i>Suppliers</a>
+<a href="#activity" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="shopping-cart"></i>Purchase Orders</a>
+<a href="#inventory" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="receipt"></i>Sales</a>
+<a href="#reports" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="chart-column"></i>Reports</a>
+<a href="#" class="nav-item flex gap-3 p-3 rounded-lg"><i data-lucide="settings"></i>Settings</a>
+</nav>
+
+<div class="mt-auto bg-blue-50 rounded-xl p-4">
+<i data-lucide="headset" class="text-blue-700 mb-2"></i>
+<h3 class="font-semibold text-sm">Need Help?</h3>
+<p class="text-xs text-slate-500 mt-1">Contact our support team.</p>
+</div>
+</aside>
+
+<!-- MAIN -->
+<main class="flex-1 min-w-0">
+
+<!-- TOP NAVBAR -->
+<header class="bg-white border-b px-5 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-4">
+<div>
+<h2 class="font-bold text-lg">Inventory Overview</h2>
+<p class="text-xs text-slate-400">Shopping Mall / Retail Management</p>
+</div>
+
+<div class="flex items-center gap-3">
+<div class="relative hidden sm:block">
+<i data-lucide="search" class="absolute left-3 top-3 w-4 text-slate-400"></i>
+<input id="globalSearch" placeholder="Search products, SKU..."
+class="bg-slate-50 border rounded-lg pl-9 pr-4 py-2.5 text-sm w-64">
+</div>
+<button class="relative p-2">
+<i data-lucide="bell"></i>
+<span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-2 border-l pl-4">
+<div class="w-9 h-9 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold">AK</div>
+<div class="hidden sm:block">
+<p class="text-sm font-semibold">Admin</p>
+<p class="text-xs text-slate-400">Store Manager</p>
+</div>
+</div>
+</div>
+</header>
+
+<div class="p-5 lg:p-8 space-y-7">
+
+<!-- HEADING -->
+<div class="flex justify-between items-center flex-wrap gap-3">
+<div>
+<h1 class="text-2xl font-bold">Dashboard</h1>
+<p class="text-sm text-slate-500 mt-1">Monitor your inventory and business performance.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-400">Last updated: 2 mins ago</span>
+<button onclick="location.reload()" class="p-2 border rounded-lg">
+<i data-lucide="refresh-cw" class="w-4"></i>
+</button>
+</div>
+</div>
+
+<!-- KPI CARDS -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+<div class="card p-5">
+<div class="flex justify-between">
+<div class="bg-blue-50 text-blue-700 p-3 rounded-xl"><i data-lucide="package"></i></div>
+<span class="text-xs text-emerald-600">↑ 5.2%</span>
+</div>
+<p class="text-sm text-slate-500 mt-4">Total Products</p>
+<h2 class="text-3xl font-bold mt-1">12,450</h2>
+<p class="text-xs text-slate-400 mt-2">Compared to last month</p>
+</div>
+
+<div class="card p-5">
+<div class="flex justify-between">
+<div class="bg-amber-50 text-amber-600 p-3 rounded-xl"><i data-lucide="alert-triangle"></i></div>
+<span class="text-xs text-amber-600">Needs attention</span>
+</div>
+<p class="text-sm text-slate-500 mt-4">Low Stock Alerts</p>
+<h2 class="text-3xl font-bold mt-1">38</h2>
+<p class="text-xs text-slate-400 mt-2">Below reorder level</p>
+</div>
+
+<div class="card p-5">
+<div class="flex justify-between">
+<div class="bg-red-50 text-red-600 p-3 rounded-xl"><i data-lucide="package-x"></i></div>
+<span class="text-xs text-red-600">Action required</span>
+</div>
+<p class="text-sm text-slate-500 mt-4">Out of Stock</p>
+<h2 class="text-3xl font-bold mt-1">12</h2>
+<p class="text-xs text-slate-400 mt-2">Products unavailable</p>
+</div>
+
+<div class="card p-5">
+<div class="flex justify-between">
+<div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl"><i data-lucide="wallet"></i></div>
+<span class="text-xs text-emerald-600">↑ 8.4%</span>
+</div>
+<p class="text-sm text-slate-500 mt-4">Total Stock Value</p>
+<h2 class="text-3xl font-bold mt-1">PKR 4.5M</h2>
+<p class="text-xs text-slate-400 mt-2">Current inventory value</p>
+</div>
+
+</section>
+
+<!-- CHARTS -->
+<section id="reports" class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+
+<div class="card p-5 xl:col-span-3">
+<div class="flex justify-between items-center flex-wrap gap-3 mb-5">
+<div>
+<h3 class="font-bold">Stock Movement Chart</h3>
+<p class="text-xs text-slate-400 mt-1">Stock in vs stock out</p>
+</div>
+<div class="flex gap-1 bg-slate-100 rounded-lg p-1">
+<button onclick="changePeriod(7,this)" class="period px-3 py-1.5 text-xs rounded-md">7D</button>
+<button onclick="changePeriod(30,this)" class="period nav-active px-3 py-1.5 text-xs rounded-md">30D</button>
+<button onclick="changePeriod(90,this)" class="period px-3 py-1.5 text-xs rounded-md">90D</button>
+</div>
+</div>
+<div style="height:280px">
+<canvas id="movementChart"></canvas>
+</div>
+</div>
+
+<div class="card p-5 xl:col-span-2">
+<h3 class="font-bold">Category-wise Stock</h3>
+<p class="text-xs text-slate-400 mt-1">Department distribution</p>
+<div class="mx-auto mt-4" style="height:220px;max-width:280px">
+<canvas id="categoryChart"></canvas>
+</div>
+<div id="legend" class="grid grid-cols-2 gap-3 mt-5 text-xs"></div>
+</div>
+
+</section>
+
+<!-- INVENTORY -->
+<section class="card overflow-hidden" id="inventory">
+
+<div class="p-5 flex flex-wrap justify-between items-center gap-3">
+<div>
+<h3 class="font-bold text-lg">Live Inventory</h3>
+<p class="text-xs text-slate-400 mt-1">Manage and monitor your products</p>
+</div>
+
+<div class="flex flex-wrap gap-2">
+<button onclick="exportCSV()" class="border px-3 py-2 rounded-lg text-xs font-semibold flex gap-2">
+<i data-lucide="download" class="w-4"></i>Export CSV
+</button>
+<button onclick="addProduct()" class="bg-blue-700 text-white px-3 py-2 rounded-lg text-xs font-semibold flex gap-2">
+<i data-lucide="plus" class="w-4"></i>Add Product
+</button>
+</div>
+</div>
+
+<div class="px-5 pb-4 flex flex-wrap gap-3">
+<div class="relative flex-1 min-w-48">
+<i data-lucide="search" class="absolute left-3 top-3 w-4 text-slate-400"></i>
+<input id="tableSearch" oninput="renderTable()" placeholder="Search product or SKU..."
+class="w-full border rounded-lg pl-9 pr-3 py-2.5 text-sm">
+</div>
+
+<select id="categoryFilter" onchange="renderTable()" class="border rounded-lg px-3 py-2 text-sm">
+<option value="">All Departments</option>
+<option>Electronics</option>
+<option>Clothing</option>
+<option>Grocery</option>
+<option>Cosmetics</option>
+<option>Home Appliances</option>
+</select>
+
+<select id="statusFilter" onchange="renderTable()" class="border rounded-lg px-3 py-2 text-sm">
+<option value="">All Status</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+
+<div class="overflow-x-auto">
+<table class="w-full text-left whitespace-nowrap">
+<thead class="bg-slate-50 border-y">
+<tr>
+<th class="px-5 py-4">PRODUCT</th>
+<th class="px-4 py-4">SKU</th>
+<th class="px-4 py-4">CATEGORY</th>
+<th class="px-4 py-4">STORE</th>
+<th class="px-4 py-4 text-right">AVAILABLE</th>
+<th class="px-4 py-4 text-right">RESERVED</th>
+<th class="px-4 py-4 text-right">REORDER</th>
+<th class="px-4 py-4">STATUS</th>
+<th class="px-4 py-4">ACTIONS</th>
+</tr>
+</thead>
+<tbody id="inventoryBody"></tbody>
+</table>
+</div>
+
+<div class="p-5 flex justify-between items-center flex-wrap gap-3 border-t">
+<p id="pageInfo" class="text-xs text-slate-500"></p>
+<div class="flex gap-2">
+<button onclick="changePage(-1)" class="border px-3 py-2 rounded-lg text-xs">Previous</button>
+<button onclick="changePage(1)" class="border px-3 py-2 rounded-lg text-xs">Next</button>
+</div>
+</div>
+
+</section>
+
+<!-- BOTTOM WIDGETS -->
+<section id="activity" class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+
+<div class="card p-5">
+<h3 class="font-bold mb-5">Recent Activity</h3>
+
+<div class="space-y-5">
+<div class="flex gap-3">
+<div class="bg-emerald-50 text-emerald-600 p-2 rounded-lg"><i data-lucide="package-check"></i></div>
+<div>
+<p class="text-sm font-medium">SKU-1042 received 50 units</p>
+<p class="text-xs text-slate-400 mt-1">Supplier ABC · Electronics</p>
+<p class="text-xs text-slate-400 mt-1">2 hours ago</p>
+</div>
+</div>
+
+<div class="flex gap-3">
+<div class="bg-blue-50 text-blue-600 p-2 rounded-lg"><i data-lucide="shopping-cart"></i></div>
+<div>
+<p class="text-sm font-medium">New sales order completed</p>
+<p class="text-xs text-slate-400 mt-1">Order #ORD-2081 · Clothing</p>
+<p class="text-xs text-slate-400 mt-1">4 hours ago</p>
+</div>
+</div>
+
+<div class="flex gap-3">
+<div class="bg-amber-50 text-amber-600 p-2 rounded-lg"><i data-lucide="alert-circle"></i></div>
+<div>
+<p class="text-sm font-medium">Low stock alert generated</p>
+<p class="text-xs text-slate-400 mt-1">SKU-GROC-104 · Grocery</p>
+<p class="text-xs text-slate-400 mt-1">Yesterday</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card p-5 bg-blue-50/40 border-blue-100">
+<div class="flex justify-between items-center">
+<div>
+<h3 class="font-bold">AI Reorder Suggestions</h3>
+<p class="text-xs text-slate-500 mt-1">Smart inventory recommendations</p>
+</div>
+<div class="bg-blue-100 text-blue-700 p-3 rounded-xl">
+<i data-lucide="brain-circuit"></i>
+</div>
+</div>
+
+<div class="bg-white border border-blue-100 rounded-xl p-4 mt-5">
+<span class="text-xs text-blue-700 font-semibold">RECOMMENDATION #001</span>
+<h4 class="font-semibold mt-2">Samsung Electronics Stock</h4>
+<p class="text-sm text-slate-600 mt-2">AI suggests ordering <b>200 units</b> of SKU-ELECT-205.</p>
+<div class="flex gap-2 items-center text-xs text-amber-600 mt-3">
+<i data-lucide="clock" class="w-4"></i>
+Predicted stockout in 6 days
+</div>
+<div class="flex justify-between items-center mt-4 flex-wrap gap-3">
+<p class="text-xs text-slate-400">Suggested order: 200 units</p>
+<button onclick="reviewOrder()" class="bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-semibold">Review Suggestion →</button>
+</div>
+</div>
+</div>
+
+</section>
+
+<footer class="text-center text-xs text-slate-400 pb-5">
+© 2026 MallStock Inventory Manager. All rights reserved.
+</footer>
+
+</div>
+</main>
+</div>
+
+<!-- ADD PRODUCT POPUP -->
+<div id="productModal" class="modal fixed inset-0 bg-slate-900/50 items-center justify-center p-4 z-50">
+<div class="bg-white rounded-xl p-6 w-full max-w-md">
+<div class="flex justify-between mb-5">
+<h3 class="font-bold text-lg">Add New Product</h3>
+<button onclick="closeModal()"><i data-lucide="x"></i></button>
+</div>
+
+<form id="productForm" class="space-y-4">
+<input id="pName" required placeholder="Product name" class="border rounded-lg p-3 w-full text-sm">
+<input id="pSku" required placeholder="SKU code" class="border rounded-lg p-3 w-full text-sm">
+<select id="pCategory" class="border rounded-lg p-3 w-full text-sm">
+<option>Electronics</option>
+<option>Clothing</option>
+<option>Grocery</option>
+<option>Cosmetics</option>
+<option>Home Appliances</option>
+</select>
+<input id="pQty" type="number" min="0" required placeholder="Available quantity" class="border rounded-lg p-3 w-full text-sm">
+<input id="pReorder" type="number" min="0" required placeholder="Reorder level" class="border rounded-lg p-3 w-full text-sm">
+<button class="bg-blue-700 text-white w-full p-3 rounded-lg font-semibold text-sm">Save Product</button>
+</form>
+</div>
+</div>
+
+<script>
+
+// PRODUCT DATA
+let products = [
+{name:"Samsung 55-inch Smart TV",sku:"SKU-ELECT-205",category:"Electronics",store:"Mall Store A",qty:45,reserved:5,reorder:10,icon:"📺"},
+{name:"Nike Air Max Shoes",sku:"SKU-CLOTH-104",category:"Clothing",store:"Mall Store B",qty:8,reserved:2,reorder:15,icon:"👟"},
+{name:"Basmati Rice 5kg",sku:"SKU-GROC-104",category:"Grocery",store:"Mall Store C",qty:0,reserved:0,reorder:20,icon:"🌾"},
+{name:"L'Oreal Face Serum",sku:"SKU-COS-305",category:"Cosmetics",store:"Mall Store D",qty:65,reserved:10,reorder:15,icon:"🧴"},
+{name:"Dawlance Refrigerator",sku:"SKU-HOME-401",category:"Home Appliances",store:"Mall Store A",qty:18,reserved:3,reorder:8,icon:"❄️"},
+{name:"Apple iPhone 16",sku:"SKU-ELECT-101",category:"Electronics",store:"Mall Store A",qty:3,reserved:1,reorder:10,icon:"📱"},
+{name:"Men's Casual Shirt",sku:"SKU-CLOTH-201",category:"Clothing",store:"Mall Store B",qty:120,reserved:12,reorder:20,icon:"👕"},
+{name:"Organic Cooking Oil",sku:"SKU-GROC-201",category:"Grocery",store:"Mall Store C",qty:85,reserved:10,reorder:15,icon:"🫒"},
+{name:"Maybelline Lipstick",sku:"SKU-COS-109",category:"Cosmetics",store:"Mall Store D",qty:0,reserved:0,reorder:10,icon:"💄"},
+{name:"Haier Washing Machine",sku:"SKU-HOME-208",category:"Home Appliances",store:"Mall Store A",qty:24,reserved:4,reorder:8,icon:"🧺"},
+{name:"Sony Wireless Headphones",sku:"SKU-ELECT-310",category:"Electronics",store:"Mall Store A",qty:22,reserved:2,reorder:10,icon:"🎧"},
+{name:"Women's Summer Dress",sku:"SKU-CLOTH-310",category:"Clothing",store:"Mall Store B",qty:7,reserved:1,reorder:12,icon:"👗"}
+];
+
+let page=0;
+const pageSize=5;
+
+// PRODUCT STATUS
+function getStatus(p){
+if(p.qty===0)return "Out of Stock";
+if(p.qty<=p.reorder)return "Low Stock";
+return "In Stock";
+}
+
+// DISPLAY INVENTORY
+function renderTable(){
+
+const search=document.getElementById("tableSearch").value.toLowerCase();
+const category=document.getElementById("categoryFilter").value;
+const status=document.getElementById("statusFilter").value;
+
+const filtered=products.filter(p=>
+(p.name.toLowerCase().includes(search)||p.sku.toLowerCase().includes(search)) &&
+(!category||p.category===category) &&
+(!status||getStatus(p)===status)
+);
+
+const pages=Math.ceil(filtered.length/pageSize);
+page=Math.min(page,Math.max(0,pages-1));
+
+const rows=filtered.slice(page*pageSize,(page+1)*pageSize);
+
+document.getElementById("inventoryBody").innerHTML=rows.map(p=>{
+
+let s=getStatus(p);
+
+let badge=s==="In Stock"?"bg-emerald-50 text-emerald-700":
+s==="Low Stock"?"bg-amber-50 text-amber-700":
+"bg-red-50 text-red-700";
+
+return `
+<tr class="border-b ${s==="Low Stock"?"low-row":""}">
+<td class="px-5 py-4">
+<div class="flex items-center gap-3">
+<div class="bg-slate-100 rounded-lg w-10 h-10 flex items-center justify-center text-xl">${p.icon}</div>
+<span class="font-semibold">${p.name}</span>
+</div>
+</td>
+<td class="px-4 py-4 font-mono text-xs">${p.sku}</td>
+<td class="px-4 py-4">${p.category}</td>
+<td class="px-4 py-4">${p.store}</td>
+<td class="px-4 py-4 text-right font-semibold">${p.qty}</td>
+<td class="px-4 py-4 text-right">${p.reserved}</td>
+<td class="px-4 py-4 text-right">${p.reorder}</td>
+<td class="px-4 py-4">
+<span class="${badge} px-3 py-1.5 rounded-full text-xs font-semibold">${s}</span>
+</td>
+<td class="px-4 py-4">
+<button onclick="adjustStock('${p.sku}')" class="text-blue-700 mr-2" title="Adjust stock"><i data-lucide="plus-circle" class="w-4"></i></button>
+<button onclick="deleteProduct('${p.sku}')" class="text-red-500" title="Delete"><i data-lucide="trash-2" class="w-4"></i></button>
+</td>
+</tr>
+`;
+}).join("");
+
+if(!rows.length){
+document.getElementById("inventoryBody").innerHTML=
+'<tr><td colspan="9" class="text-center p-10 text-slate-400">No products found.</td></tr>';
+}
+
+document.getElementById("pageInfo").textContent=
+`Showing ${filtered.length?page*pageSize+1:0}–${Math.min((page+1)*pageSize,filtered.length)} of ${filtered.length} products`;
+
+lucide.createIcons();
+}
+
+// PAGINATION
+function changePage(n){
+page=Math.max(0,page+n);
+renderTable();
+}
+
+// STOCK ADJUSTMENT
+function adjustStock(sku){
+let p=products.find(x=>x.sku===sku);
+let amount=prompt("Enter quantity to add. Use a negative number to remove stock:");
+
+if(amount!==null&&amount.trim()!==""&&Number.isFinite(Number(amount))){
+p.qty=Math.max(0,p.qty+Number(amount));
+renderTable();
+}
+}
+
+// DELETE PRODUCT
+function deleteProduct(sku){
+if(confirm("Are you sure you want to delete this product?")){
+products=products.filter(p=>p.sku!==sku);
+renderTable();
+}
+}
+
+// ADD PRODUCT
+function addProduct(){
+document.getElementById("productModal").classList.add("show");
+lucide.createIcons();
+}
+
+function closeModal(){
+document.getElementById("productModal").classList.remove("show");
+}
+
+// SAVE NEW PRODUCT
+document.getElementById("productForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+let sku=document.getElementById("pSku").value.trim();
+
+if(products.some(p=>p.sku.toLowerCase()===sku.toLowerCase())){
+alert("This SKU already exists.");
+return;
+}
+
+products.unshift({
+name:document.getElementById("pName").value.trim(),
+sku:sku,
+category:document.getElementById("pCategory").value,
+store:"Mall Store A",
+qty:Number(document.getElementById("pQty").value),
+reserved:0,
+reorder:Number(document.getElementById("pReorder").value),
+icon:"📦"
+});
+
+page=0;
+renderTable();
+e.target.reset();
+closeModal();
+});
+
+// EXPORT CSV
+function exportCSV(){
+
+let header=["Product","SKU","Category","Store","Available","Reserved","Reorder Level","Status"];
+
+let rows=products.map(p=>[
+p.name,p.sku,p.category,p.store,p.qty,p.reserved,p.reorder,getStatus(p)
+]);
+
+let csv=[header,...rows].map(row=>
+row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+).join("\n");
+
+let url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+
+let link=document.createElement("a");
+link.href=url;
+link.download="inventory-report.csv";
+link.click();
+
+URL.revokeObjectURL(url);
+}
+
+// AI SUGGESTION
+function reviewOrder(){
+alert("Demo recommendation: Order 200 units of SKU-ELECT-205.");
+}
+
+// GLOBAL SEARCH
+document.getElementById("globalSearch").addEventListener("input",e=>{
+document.getElementById("tableSearch").value=e.target.value;
+page=0;
+renderTable();
+});
+
+// STOCK MOVEMENT CHART
+const movementChart=new Chart(document.getElementById("movementChart"),{
+type:"line",
+data:{
+labels:Array.from({length:30},(_,i)=>"Day "+(i+1)),
+datasets:[
+{
+label:"Stock In",
+data:Array.from({length:30},()=>Math.floor(Math.random()*100+50)),
+borderColor:"#1E40AF",
+backgroundColor:"#1E40AF",
+tension:.4
+},
+{
+label:"Stock Out",
+data:Array.from({length:30},()=>Math.floor(Math.random()*80+20)),
+borderColor:"#059669",
+backgroundColor:"#059669",
+tension:.4
+}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{position:"bottom",labels:{usePointStyle:true,boxWidth:7}}},
+scales:{
+y:{beginAtZero:true,grid:{color:"#F1F5F9"}},
+x:{grid:{display:false}}
+}
+}
+});
+
+// CHANGE CHART PERIOD
+function changePeriod(days,button){
+
+document.querySelectorAll(".period").forEach(b=>b.classList.remove("nav-active"));
+button.classList.add("nav-active");
+
+movementChart.data.labels=Array.from({length:days},(_,i)=>"Day "+(i+1));
+
+movementChart.data.datasets.forEach(dataset=>{
+dataset.data=Array.from({length:days},()=>Math.floor(Math.random()*100+20));
+});
+
+movementChart.update();
+}
+
+// CATEGORY CHART
+const categories=["Electronics","Clothing","Grocery","Cosmetics","Home Appliances"];
+const values=[30,25,20,15,10];
+const colors=["#1E40AF","#059669","#F59E0B","#8B5CF6","#06B6D4"];
+
+new Chart(document.getElementById("categoryChart"),{
+type:"doughnut",
+data:{
+labels:categories,
+datasets:[{
+data:values,
+backgroundColor:colors,
+borderWidth:0,
+hoverOffset:5
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+cutout:"72%",
+plugins:{legend:{display:false}}
+}
+});
+
+// CATEGORY LEGEND
+document.getElementById("legend").innerHTML=categories.map((name,i)=>`
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full" style="background:${colors[i]}"></span>
+<span class="text-slate-500">${name}</span>
+<span class="font-semibold ml-auto">${values[i]}%</span>
+</div>
+`).join("");
+
+// START DASHBOARD
+renderTable();
+lucide.createIcons();
+
+</script>
+</body>
+</html>
